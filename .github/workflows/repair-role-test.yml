@@ -1,0 +1,32 @@
+---
+name: Repair role test
+
+# Runs from this branch only: checks the repository-scoped write role.
+on:
+  push:
+    branches:
+      - test/repair-caller
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  this-repository:
+    uses: JacobPEvans/.github-ai/.github/workflows/openhands-pr-fix.yml@feat/repo-scoped-fixer-role
+    with:
+      pr: 22
+    secrets:
+      OPENBAO_ADDR: ${{ secrets.OPENBAO_ADDR }}
+      LLM_ROUTER_BASE_URL: ${{ secrets.LLM_ROUTER_BASE_URL }}
+      LLM_ROUTER_API_KEY: ${{ secrets.LLM_ROUTER_API_KEY }}
+
+  other-repository:
+    uses: JacobPEvans/.github-ai/.github/workflows/openhands-pr-fix.yml@feat/repo-scoped-fixer-role
+    with:
+      repository: JacobPEvans-ai/ai-assistant-instructions
+      pr: 1
+    secrets:
+      OPENBAO_ADDR: ${{ secrets.OPENBAO_ADDR }}
+      LLM_ROUTER_BASE_URL: ${{ secrets.LLM_ROUTER_BASE_URL }}
+      LLM_ROUTER_API_KEY: ${{ secrets.LLM_ROUTER_API_KEY }}
