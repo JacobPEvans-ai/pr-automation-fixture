@@ -1,0 +1,17 @@
+name: AI Merge Gate
+
+on:
+  pull_request:
+    types: [opened, ready_for_review, synchronize, reopened, edited, labeled, unlabeled, closed]
+
+permissions:
+  checks: read
+  contents: read
+  pull-requests: write
+
+jobs:
+  gate:
+    uses: JacobPEvans/.github-ai/.github/workflows/_ai-merge-gate.yml@fix/ai-gate-never-skipped
+    with:
+      runner_label: ${{ github.event.pull_request.head.repo.full_name == github.repository && 'review' || 'ubuntu-latest' }}
+    secrets: inherit
