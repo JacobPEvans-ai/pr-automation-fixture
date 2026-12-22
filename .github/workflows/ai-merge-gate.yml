@@ -10,7 +10,7 @@ jobs:
       contents: read
       id-token: write
       pull-requests: write
-    uses: JacobPEvans/.github-ai/.github/workflows/_ai-merge-gate-oidc.yml@b44001731ed3a196b0ef80b6e81dd3bebdb0a8eb
+    uses: JacobPEvans/.github-ai/.github/workflows/_ai-merge-gate-oidc.yml@b656322cf8ec8466481ec70305aa10d9bc497a42
     with:
       runner_label: ${{ github.event.pull_request.head.repo.full_name == github.repository && 'review' || 'ubuntu-latest' }}
     secrets:
