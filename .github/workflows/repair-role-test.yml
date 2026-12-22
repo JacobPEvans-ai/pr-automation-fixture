@@ -24,7 +24,7 @@ jobs:
   other-repository:
     uses: JacobPEvans/.github-ai/.github/workflows/openhands-pr-fix.yml@main
     with:
-      repository: JacobPEvans-ai/ai-assistant-instructions
+      repository: JacobPEvans-ai/claude-code-plugins
       pr: 1
     secrets:
       OPENBAO_ADDR: ${{ secrets.OPENBAO_ADDR }}
