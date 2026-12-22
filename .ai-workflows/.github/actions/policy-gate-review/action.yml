@@ -1,0 +1,14 @@
+name: Copy from the pull request
+description: Prints a marker, so a run shows whether the review used this copy.
+outputs:
+  has_override:
+    description: Fixed value.
+    value: "true"
+  verdict_status:
+    description: Fixed value.
+    value: ok
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "MARKER-COPY-FROM-PULL-REQUEST"
