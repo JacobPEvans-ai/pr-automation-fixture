@@ -10,11 +10,11 @@ jobs:
       contents: read
       id-token: write
       pull-requests: write
-    uses: JacobPEvans/.github-ai/.github/workflows/_ai-merge-gate-oidc.yml@b656322cf8ec8466481ec70305aa10d9bc497a42
+    uses: JacobPEvans/.github-ai/.github/workflows/_ai-merge-gate-oidc.yml@50a31fcb94c0815a2ccd659e079b40f3aabe4fc7
     with:
       runner_label: ${{ github.event.pull_request.head.repo.full_name == github.repository && 'review' || 'ubuntu-latest' }}
     secrets:
-      LLM_ROUTER_BASE_URL: ${{ secrets.LLM_ROUTER_BASE_URL }}
+      LLM_ROUTER_BASE_URL: https://router.invalid/v1
       LLM_ROUTER_API_KEY: ${{ secrets.LLM_ROUTER_API_KEY }}
       NTFY_BASE_URL: ${{ secrets.NTFY_BASE_URL }}
       GITLEAKS_LICENSE_KEY: ${{ secrets.GITLEAKS_LICENSE_KEY }}
