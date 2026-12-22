@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   this-repository:
-    uses: JacobPEvans/.github-ai/.github/workflows/openhands-pr-fix.yml@feat/repo-scoped-fixer-role
+    uses: JacobPEvans/.github-ai/.github/workflows/openhands-pr-fix.yml@main
     with:
       pr: 22
     secrets:
@@ -22,7 +22,7 @@ jobs:
       LLM_ROUTER_API_KEY: ${{ secrets.LLM_ROUTER_API_KEY }}
 
   other-repository:
-    uses: JacobPEvans/.github-ai/.github/workflows/openhands-pr-fix.yml@feat/repo-scoped-fixer-role
+    uses: JacobPEvans/.github-ai/.github/workflows/openhands-pr-fix.yml@main
     with:
       repository: JacobPEvans-ai/ai-assistant-instructions
       pr: 1
