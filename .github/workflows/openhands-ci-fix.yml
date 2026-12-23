@@ -16,15 +16,14 @@ on:
         type: string
 
 permissions:
-  actions: read
-  contents: write
-  issues: write
-  pull-requests: write
+  contents: read
+  id-token: write
 
 jobs:
   fix:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'failure'
-    uses: JacobPEvans/.github-ai/.github/workflows/cc-ci-fix.yml@v2
+    # This repository tests the repair, so it runs the default branch and not a release.
+    uses: JacobPEvans/.github-ai/.github/workflows/cc-ci-fix.yml@main
     with:
       # Hosted runners cannot reach the model router; the review pool can.
       runner_label: review
@@ -37,4 +36,7 @@ jobs:
       failure_head_branch: ${{ inputs.failure_head_branch }}
       failure_head_repository: ${{ github.event_name == 'workflow_dispatch' && github.repository || '' }}
       failure_actor: ${{ github.event_name == 'workflow_dispatch' && github.actor || '' }}
-    secrets: inherit
+    secrets:
+      LLM_ROUTER_BASE_URL: ${{ secrets.LLM_ROUTER_BASE_URL }}
+      LLM_ROUTER_API_KEY: ${{ secrets.LLM_ROUTER_API_KEY }}
+      OPENBAO_ADDR: ${{ secrets.OPENBAO_ADDR }}
